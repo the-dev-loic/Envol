@@ -52,6 +52,11 @@ Record séparé par mode (localStorage `birdrun.best.<mode>`).
 | `src/ui/hud.js` + `index.html` + `styles.css` | Menu (choix du mode, commandes, état hors connexion), score, bannière, fin, records | interface |
 | `sw.js` + `tools/update-sw.py` | Hors connexion : cache complet du jeu (+ `reglages.json`, sans `admin.html`), revalidation `no-cache` ; génère `src/version.js` | ajout de fichiers (relancer le script) |
 
+## Dossier `fil/` (autre projet, hébergé ici)
+`fil/` contient **Fil**, l'atelier de présentations (une seule page `fil/index.html` + son manifest et ses icônes), en ligne sur https://the-dev-loic.github.io/Envol/fil/. Ce n'est **pas** une partie du jeu : ne pas lui appliquer le style ni les conventions d'Envol.
+- `tools/update-sw.py` range aussi ses fichiers dans le cache hors connexion du jeu (ils sont sous le même service worker).
+- ⚠️ « Remettre en ligne » une version d'Envol antérieure depuis `admin.html` supprime `fil/` (l'arbre de l'ancienne version ne le contient pas) : le remettre ensuite.
+
 ## Contrat d'un thème (pour « modifier le monde »)
 ```js
 export default {
