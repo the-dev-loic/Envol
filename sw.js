@@ -3,7 +3,7 @@
 // - Ensuite : on essaie le réseau (pour avoir la dernière version) avec un délai court,
 //   et sinon on sert la copie en cache → le jeu se lance en mode avion.
 // La liste FILES et la version CACHE sont générées par :  python3 tools/update-sw.py
-const CACHE = 'envol-8700fe54e3';
+const CACHE = 'envol-86cc49cfaf';
 const FILES = [
   './',
   './fil/apple-touch-icon.png',

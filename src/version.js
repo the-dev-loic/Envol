@@ -1,2 +1,2 @@
 // Généré par tools/update-sw.py — ne pas modifier à la main.
-export const VERSION = '22/12 09:31 · 8700fe';
+export const VERSION = '22/12 09:36 · 86cc49';
