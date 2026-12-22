@@ -132,11 +132,11 @@ details dd{margin:0}
 .addb{margin-left:auto;background:var(--panel2);border:1px solid var(--edge);border-radius:6px;padding:4px 10px 4px 6px;font-size:13px;display:flex;align-items:center;gap:4px;color:var(--txt)}
 .addb:hover,.addb[aria-expanded=true]{border-color:var(--acc)}
 .addb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#ins.pop{right:10px;top:38px;display:none;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;width:330px}
+#ins.pop{right:10px;top:38px;display:none;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;width:392px}
 #ins.pop.open{display:grid}
 #ins.pop button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;background:var(--panel);border:1px solid var(--edge);border-radius:6px;font-size:12px}
 #ins.pop button:hover{border-color:var(--acc)}
-#ins.pop button em{font:700 20px/1 var(--mono);font-style:normal;color:var(--acc);height:22px}
+#ins.pop button em{font:700 18px/1 var(--mono);white-space:nowrap;font-style:normal;color:var(--acc);height:22px}
 #list{border-top:0}
 #list li{position:relative}
 #list .la{position:absolute;top:50%;transform:translateY(-50%);background:var(--panel2);border:0;border-radius:4px;width:26px;height:24px;display:none;place-items:center;padding:0;color:var(--mut)}
@@ -199,6 +199,10 @@ details dd{margin:0}
     <button data-t="duel" data-s="Avant | Après&#10;un template | une identité&#10;des slides | un trajet"><em>⇆</em>Duel</button>
     <button data-t="table" data-s="Nom | Rôle | Depuis&#10;Ada | Dev | 2021&#10;Linus | Ops | 2019"><em>▦</em>Tableau</button>
     <button data-t="code" data-s="```&#10;console.log('salut')&#10;```"><em>{}</em>Code</button>
+    <button data-t="section" data-s="§ Partie 1&#10;ce dont on va parler"><em>§</em>Partie</button>
+    <button data-t="frise" data-s="## Les grandes dates&#10;~ 1789 : la Révolution&#10;~ 1848 : le suffrage universel&#10;~ 1944 : le vote des femmes"><em>⟶</em>Frise</button>
+    <button data-t="etapes" data-s="## Comment faire&#10;1. Repérer le problème&#10;2. Chercher les causes&#10;3. Proposer une solution"><em>1·2·3</em>Étapes</button>
+    <button data-t="cartes" data-s="## Trois idées clés&#10;+ 💡 Comprendre : le principe de base&#10;+ 🔧 Agir : ce qu'on peut faire&#10;+ 🎯 Retenir : le message final"><em>▤</em>Cartes</button>
     <button data-t="image" id="bimg" data-s="@img"><em>▣</em>Image</button>
   </div>
   </div>
@@ -230,6 +234,10 @@ details dd{margin:0}
       <dt>{#e63946:mot}</dt><dd>mot dans la couleur choisie</dd>
       <dt>@points ensemble</dt><dd>tous les points apparaissent d'un coup</dd>
       <dt>@couleur #222222</dt><dd>couleur du texte de la scène</dd>
+      <dt>§ texte</dt><dd>page de partie, numérotée toute seule</dd>
+      <dt>~ 1789 : texte</dt><dd>frise : une date par ligne (un ## titre au-dessus est permis)</dd>
+      <dt>1. texte</dt><dd>étapes numérotées, une par ligne</dd>
+      <dt>+ 💡 Titre : détail</dt><dd>cartes côte à côte, révélées une par une</dd>
       <dt>@num petit</dt><dd>numéro de cette scène : grand, petit ou masqué</dd>
     </dl>
   </details>
@@ -269,7 +277,10 @@ details dd{margin:0}
 .hw h1{font:700 40px/1 var(--mono);margin:0}
 .hw h1 i{color:var(--acc);font-style:normal}
 .hw h2{font:600 15px var(--ui);color:var(--mut);margin:18px 0 0}
-#kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#docs .hi{width:46px;display:grid;place-items:center;padding:0!important}
+#docs .hi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#docs .hi[data-del]:hover{color:#ff6b6b}
 #kinds button{text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px}
 #kinds b{font:700 18px var(--mono);color:var(--acc)}
 #kinds span{color:var(--mut);font-size:14px}
@@ -279,7 +290,11 @@ details dd{margin:0}
 #docs .open b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #docs .open span{font-size:13px;color:var(--mut)}
 #docs li>button:not(.open){background:none;border:1px solid var(--edge);border-radius:6px;padding:0 12px;font-size:13px;color:var(--mut)}
-#kinds button:hover,#docs button:hover{border-color:var(--acc)}
+#kinds button:hover,#docs button:hover,#tpls button:hover{border-color:var(--acc)}
+#tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+#tpls button{text-align:left;background:var(--panel2);border:1px solid var(--edge);border-radius:6px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+#tpls i{font-style:normal;font-size:24px}
+#tpls b{display:block;font-size:15px}#tpls span{font-size:12px;color:var(--mut)}
 .hw .bar{padding:0}
 .tip{font-size:13px;color:var(--mut);margin:0}
 </style>
@@ -293,6 +308,8 @@ details dd{margin:0}
       <button data-kind="pile"><b>Pile</b><span>Des cartes jetées une à une sur la table, qui s'empilent en désordre.</span></button>
       <button data-kind="rouleau"><b>Rouleau</b><span>Un rouleau de peinture chinois qu'on déroule : papier de riz, paysage à l'encre, sceau rouge.</span></button>
     </div>
+    <h2>Partir d'un modèle</h2>
+    <div id="tpls"></div>
     <h2>Mes présentations</h2>
     <ul id="docs"></ul>
     <div class="bar"><button id="himp">Importer un fichier</button><button id="hex">Ajouter les exemples</button><button id="hdir">Lier le dossier presentations</button></div>
@@ -311,7 +328,11 @@ details dd{margin:0}
 @keyframes a-rebond{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}80%{transform:scale(.97)}}
 @keyframes a-tourne{from{opacity:0;transform:rotate(-12deg) scale(.8)}}
 @keyframes a-flou{from{opacity:0;filter:blur(24px)}}
-[data-a=fondu]{--an:a-fondu}[data-a=monte]{--an:a-monte}[data-a=glisse]{--an:a-glisse}[data-a=zoom]{--an:a-zoom}[data-a=rebond]{--an:a-rebond}[data-a=tourne]{--an:a-tourne}[data-a=flou]{--an:a-flou}
+@keyframes a-rideau{from{clip-path:inset(0 100% 0 0)}}
+@keyframes a-chute{0%{opacity:0;transform:translateY(-120px)}70%{opacity:1;transform:translateY(10px)}}
+@keyframes a-pivote{from{opacity:0;transform:perspective(900px) rotateX(70deg)}}
+@keyframes a-eclat{0%{opacity:0;transform:scale(1.6);filter:blur(10px)}}
+[data-a=fondu]{--an:a-fondu}[data-a=monte]{--an:a-monte}[data-a=glisse]{--an:a-glisse}[data-a=zoom]{--an:a-zoom}[data-a=rebond]{--an:a-rebond}[data-a=tourne]{--an:a-tourne}[data-a=flou]{--an:a-flou}[data-a=rideau]{--an:a-rideau}[data-a=chute]{--an:a-chute}[data-a=pivote]{--an:a-pivote}[data-a=eclat]{--an:a-eclat}
 .play .scene.on .inner>*,.scene.demo .inner>*{animation:var(--an,none) .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.3s + var(--i,0)*.1s)}
 .scene.demo .inner>*{animation-delay:calc(var(--i,0)*.1s)}
 .inner>:nth-child(2){--i:1}.inner>:nth-child(3){--i:2}.inner>:nth-child(4){--i:3}.inner>:nth-child(5){--i:4}.inner>:nth-child(n+6){--i:5}
@@ -377,6 +398,24 @@ body:not(.play):not(.solo) #stage:not(.ov) .scene.on [data-e]:hover{outline:3px 
 .snap .br path{transition:none}
 .pic .pts{gap:18px}
 .li{display:flex;gap:.55em;align-items:baseline;text-align:left}
+/* nouvelles formes : partie, frise, étapes, cartes */
+.sec{display:flex;flex-direction:column;gap:10px;border-left:10px solid var(--acc);padding-left:40px}
+.secn{font:var(--fw) 120px/1 var(--fd);color:var(--acc)}
+.frise{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px;width:1200px;padding-top:58px;text-align:left}
+.frise::before{content:"";position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:var(--line)}
+.fi{position:relative;display:flex;flex-direction:column;gap:8px}
+.fi::before{content:"";position:absolute;top:-48px;left:0;width:26px;height:26px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 8px var(--bg)}
+.fi b{font:var(--fw) 44px/1 var(--fd);color:var(--acc)}
+.fi span{font-size:28px;line-height:1.3}
+.etapes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;text-align:left;max-width:1100px}
+.etapes li{display:flex;gap:26px;align-items:center;font-size:38px;line-height:1.25}
+.etapes b{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--bg);font:var(--fw) 38px/1 var(--fd)}
+.cartes{display:grid;gap:26px;width:1200px;text-align:left}
+.cartes.c2{grid-template-columns:repeat(2,1fr)}.cartes.c3{grid-template-columns:repeat(3,1fr)}.cartes.c4{grid-template-columns:repeat(4,1fr)}
+.ca{border:3px solid var(--line);border-top:10px solid var(--acc);border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ca i{font-style:normal;font-size:58px;line-height:1}
+.ca b{font:var(--fw) 36px/1.1 var(--fd)}
+.ca span{font-size:26px;line-height:1.35;color:var(--dim)}
 .li::before{content:"";flex:none;width:.42em;height:.42em;background:var(--acc);transform:translateY(-.12em) rotate(45deg)}
 blockquote{font-size:76px;line-height:1.12;font-style:italic}
 .by{color:var(--acc)}
@@ -473,9 +512,16 @@ function parse(src){
   });
   blocks.push(b);
   var out=[];
-  blocks.forEach(function(bl,raw){var s=toScene(bl);if(s){s.raw=raw;out.push(s)}});
+  var sn=0;
+  blocks.forEach(function(bl,raw){var s=toScene(bl);if(s){s.raw=raw;if(s.t==="section")s.secn=++sn;out.push(s)}});
   return out;
 }
+/* listes à forme propre : frise (~ date : texte), étapes (1. texte), cartes (+ texte) */
+var LST=[
+  {t:"frise",is:function(l){return pre(l,"~")},get:function(l){var x=l.slice(1).trim(),i=x.indexOf(":");return i>0?{d:x.slice(0,i).trim(),x:x.slice(i+1).trim()}:{d:x,x:""}}},
+  {t:"etapes",is:function(l){return/^\d+[.)]\s/.test(l)},get:function(l){return l.replace(/^\d+[.)]\s*/,"")}},
+  {t:"cartes",is:function(l){return pre(l,"+")},get:function(l){return l.slice(1).trim()}}
+];
 function cut0(l){return l.slice(5).trim().toLowerCase().replace(/[^a-z]/g,"")}
 function pre(f,p){return f===p||f.indexOf(p+" ")===0}
 function toScene(L){
@@ -515,6 +561,8 @@ function toScene(L){
     var rows=ne.filter(function(l){return l.indexOf("|")>=0}).map(function(l){return l.split("|").map(function(x){return x.trim()})});
     s=rows[0].length>2?{t:"table",rows:rows}:{t:"duel",heads:rows[0],rows:rows.slice(1)};
   }
+  else if(pre(f,"§"))s={t:"section",h:cut(f,1),sub:rest};
+  else if(LST.some(function(L){var b=pre(f,"##")?rest:ne;return b.length&&b.every(L.is)&&(s={t:L.t,h:pre(f,"##")?cut(f,2):"",items:b.map(L.get)})}));
   else{
     var h="",body=ne;
     if(pre(f,"##")){h=cut(f,2);body=rest}
@@ -532,6 +580,8 @@ function ser(s){
   else if(s.t==="image"){o=["@img "+s.name];if(s.h)o.push("## "+s.h);if(s.cap)o.push(s.cap);s.items.forEach(function(x){o.push("- "+x)})}
   else if(s.t==="duel"){o=[(s.heads[0]||"")+" | "+(s.heads[1]||"")];s.rows.forEach(function(r){o.push((r[0]||"")+" | "+(r[1]||""))});if(s.h)o.unshift("## "+s.h)}
   else if(s.t==="table"){o=s.rows.map(function(r){return r.join(" | ")});if(s.h)o.unshift("## "+s.h)}
+  else if(s.t==="section")o=["§ "+s.h].concat(sub);
+  else if(s.t==="frise"||s.t==="etapes"||s.t==="cartes"){o=s.h?["## "+s.h]:[];s.items.forEach(function(it,i){o.push(s.t==="frise"?"~ "+it.d+(it.x?" : "+it.x:""):s.t==="etapes"?(i+1)+". "+it:"+ "+it)})}
   else{o=["## "+s.h];s.items.forEach(function(it){o.push((it.step?"- ":"")+it.x)})}
   if(s.anim)o.push("@anim "+s.anim);
   if(s.pos&&s.pos!=="gauche")o.push("@pos "+s.pos);
@@ -597,6 +647,12 @@ function sceneHTML(s){
   else if(s.t==="duel")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="duel'+(s.h?" t":"")+'">'+s.heads.map(function(hd,c){return"<h2"+E("heads."+c)+">"+fmt(hd.trim())+"</h2>"}).join("")
     /* une ligne du texte = une rangée de la grille : les deux idées d'une paire restent alignées */
     +s.rows.map(function(r,i){return[0,1].map(function(c){return'<p class="step" data-k="'+i+'"'+(r[c]?E("rows."+i+"."+c)+">"+fmt(r[c]):">")+"</p>"}).join("")}).join("")+"</div>";
+  else if(s.t==="section")h='<div class="sec"><span class="secn">'+(s.secn<10?"0":"")+(s.secn||1)+"</span><h1"+E("h")+' class="'+size(s.h)+'">'+fmt(s.h)+"</h1>"+sub(s.sub)+"</div>";
+  else if(s.t==="frise")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="frise" style="--n:'+Math.max(1,s.items.length)+'">'+s.items.map(function(it,i){return'<div class="step fi" data-k="'+i+'"><b'+E("items."+i+".d")+">"+fmt(it.d)+"</b><span"+E("items."+i+".x")+">"+fmt(it.x)+"</span></div>"}).join("")+"</div>";
+  else if(s.t==="etapes")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<ol class="etapes">'+s.items.map(function(x,i){return'<li class="step" data-k="'+i+'"><b>'+(i+1)+"</b><span"+E("items."+i)+">"+fmt(x)+"</span></li>"}).join("")+"</ol>";
+  else if(s.t==="cartes")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="cartes c'+Math.min(4,Math.max(2,s.items.length===4?2:s.items.length))+'">'+s.items.map(function(x,i){
+      var m=x.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)\s*(.*)$/u),ic=m?m[1]:"",t=m?m[2]:x,j=t.indexOf(" : "),hd=j>0?t.slice(0,j):t,dt=j>0?t.slice(j+3):"";
+      return'<div class="step ca" data-k="'+i+'">'+(ic?"<i>"+ic+"</i>":"")+"<b>"+fmt(hd)+"</b>"+(dt?"<span>"+fmt(dt)+"</span>":"")+"</div>"}).join("")+"</div>";
   else{
     var grp="";h=s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"";
     s.items.forEach(function(it,i){
@@ -607,7 +663,7 @@ function sceneHTML(s){
   }
   return h;
 }
-function stepsOf(i){var s=scenes[i];if(!s)return 0;if(s.t==="duel")return s.rows.length;if(s.t==="table")return Math.max(s.rows.length-1,0);if(s.t==="image")return s.items.length;if(s.t==="texte")return s.all?0:s.items.filter(function(x){return x.step}).length;return 0}
+function stepsOf(i){var s=scenes[i];if(!s)return 0;if(s.t==="duel")return s.rows.length;if(s.t==="table")return Math.max(s.rows.length-1,0);if(s.t==="image"||s.t==="frise"||s.t==="etapes"||s.t==="cartes")return s.items.length;if(s.t==="texte")return s.all?0:s.items.filter(function(x){return x.step}).length;return 0}
 function thread(p){
   var d=[];
   for(var i=0;i<p.length-1;i++){
@@ -912,8 +968,8 @@ function standalone(){
   var title=(scenes.filter(function(s){return s.t==="titre"})[0]||{}).h||"Présentation";
   return'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="icon" href="'+(($("favicon")||{}).href||"")+'"><link rel="stylesheet" href="'+FONTS+'"><style>'+css+'</style></head><body class="solo play"><main id="stage"></main><script>window.FIL_DOC='+doc+'<\/script><script id="app">'+js+'<\/script></body></html>';
 }
-var TYPES={titre:"Titre",choc:"Phrase choc",chiffre:"Chiffre",texte:"Texte et points",citation:"Citation",duel:"Duel",table:"Tableau",code:"Code",image:"Image"};
-var ANIMS={"":"Aucune",fondu:"Fondu",monte:"Monte",glisse:"Glisse",zoom:"Zoom",rebond:"Rebond",tourne:"Tourne",flou:"Mise au point"};
+var TYPES={titre:"Titre",choc:"Phrase choc",chiffre:"Chiffre",texte:"Texte et points",citation:"Citation",duel:"Duel",table:"Tableau",code:"Code",image:"Image",section:"Partie",frise:"Frise",etapes:"Étapes",cartes:"Cartes"};
+var ANIMS={"":"Aucune",fondu:"Fondu",monte:"Monte",glisse:"Glisse",zoom:"Zoom",rebond:"Rebond",tourne:"Tourne",flou:"Mise au point",rideau:"Rideau",chute:"Chute",pivote:"Pivote",eclat:"Éclat"};
 var OPTS={all:[["","un par un, à chaque clic"],["1","tous en même temps"]]};
 var FIELDS={
   titre:[["h","Titre"],["sub","Sous-titre","t"]],
@@ -922,6 +978,10 @@ var FIELDS={
   texte:[["h","Titre"],["intro","Texte","t"],["pts","Points, un par ligne","t"],["all","Apparition des points","sel"]],
   citation:[["q","Citation","t"],["by","Auteur"]],
   duel:[["h","Titre de la scène (facultatif)"],["a","Titre de gauche"],["b","Titre de droite"],["la","À gauche, une idée par ligne","t"],["lb","À droite, une idée par ligne","t"]],
+  section:[["h","Titre de la partie"],["sub","Sous-titre","t"]],
+  frise:[["h","Titre (facultatif)"],["fr","Une date par ligne, puis deux-points : 1789 : la Révolution","t"]],
+  etapes:[["h","Titre (facultatif)"],["li","Une étape par ligne","t"]],
+  cartes:[["h","Titre (facultatif)"],["li","Une carte par ligne : 🎯 Titre : détail","t"]],
   table:[["h","Titre de la scène (facultatif)"],["rows","Une rangée par ligne, colonnes séparées par | (la première ligne sert d'en-tête)","m"]],
   code:[["code","Code","m"],["cap","Légende"]],
   image:[["name","Image","img"],["pos","Place de l'image","pos"],["h","Titre à côté"],["cap","Légende sous l'image"],["pts","Points à côté, un par ligne","t"]]
@@ -932,6 +992,8 @@ function getF(s,k){
   if(k==="sub"||k==="notes")return(s[k]||[]).join("\n");
   if(k==="intro")return s.items.filter(function(x){return!x.step}).map(function(x){return x.x}).join("\n");
   if(k==="pts")return s.t==="image"?s.items.join("\n"):s.items.filter(function(x){return x.step}).map(function(x){return x.x}).join("\n");
+  if(k==="fr")return s.items.map(function(it){return it.d+(it.x?" : "+it.x:"")}).join("\n");
+  if(k==="li")return s.items.join("\n");
   if(k==="a")return s.heads[0]||"";
   if(k==="b")return s.heads[1]||"";
   if(k==="la")return col(0);
@@ -957,6 +1019,8 @@ function setF(s,k,v){
   }
   else if(k==="rows")s.rows=lines(v).map(function(l){return l.split("|").map(function(x){return x.trim()})});
   else if(k==="code")s.code=v;
+  else if(k==="fr")s.items=lines(v).map(function(l){return LST[0].get("~ "+l)});
+  else if(k==="li")s.items=lines(v);
   else s[k]=v.replace(/\s*\n\s*/g," ");
 }
 function start(saved){
@@ -972,7 +1036,7 @@ function start(saved){
   if(window.claude&&claude.use)claude.use("downloads").then(function(d){dl=d});
   if(window.claude&&claude.hot&&claude.hot.snapshot)claude.hot.snapshot(function(){return state});
 
-  function label(s){return s.h||s.q||s.n||(s.heads&&s.heads.join(" / "))||(s.rows&&s.rows[0]&&s.rows[0].join(", "))||s.name||s.code||(s.items&&s.items[0]&&(s.items[0].x||s.items[0]))||""}
+  function label(s){return s.h||s.q||s.n||(s.heads&&s.heads.join(" / "))||(s.rows&&s.rows[0]&&s.rows[0].join(", "))||s.name||s.code||(s.items&&s.items[0]&&(s.items[0].x||s.items[0].d||s.items[0]))||""}
   function drawList(){
     list.innerHTML=scenes.map(function(s,i){return'<li data-i="'+i+'" aria-current="'+(i===cur)+'"><b>'+(i<9?"0":"")+(i+1)+"</b><i>"+TYPES[s.t]+"</i><span>"+esc(plain(label(s)))+'</span><button class="la" data-a="dup" title="Dupliquer (Ctrl+D)" aria-label="Dupliquer">'+IC.dup+'</button><button class="la" data-a="del" title="Supprimer (Suppr)" aria-label="Supprimer">'+IC.del+"</button></li>"}).join("");
     filt();stat();
@@ -1251,7 +1315,7 @@ function start(saved){
     var all=await allDocs(),ok=await dirOK();
     $("docs").innerHTML=all.length?all.map(function(d){
       var n=parse(d.src).length,dt=new Date(d.updated).toLocaleString("fr-CH",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-      return'<li><button class="open" data-open="'+esc(d.id)+'"><b>'+esc(titleOf(d))+"</b><span>"+KN[d.kind||"fil"]+" · "+n+" scène"+(n>1?"s":"")+" · modifiée le "+dt+'</span></button><button data-dup="'+esc(d.id)+'">Dupliquer</button><button data-del="'+esc(d.id)+'">Supprimer</button></li>';
+      return'<li><button class="open" data-open="'+esc(d.id)+'"><b>'+esc(titleOf(d))+"</b><span>"+KN[d.kind||"fil"]+" · "+n+" scène"+(n>1?"s":"")+" · modifiée le "+dt+'</span></button><button class="hi" data-dup="'+esc(d.id)+'" title="Dupliquer" aria-label="Dupliquer">'+IC.dup+'</button><button class="hi" data-del="'+esc(d.id)+'" title="Supprimer" aria-label="Supprimer">'+IC.del+'</button></li>';
     }).join(""):'<li class="tip">Aucune présentation pour l\'instant. Choisis un type au-dessus.</li>';
     $("hdir").textContent=dir?(ok?"Resynchroniser le dossier « "+dir.name+" »":"Reconnecter le dossier « "+dir.name+" »"):"Lier le dossier presentations";
     $("hdirinfo").textContent=dir&&ok?"Chaque présentation est aussi écrite dans le dossier « "+dir.name+" », en fichier .fil.json.":"Tes présentations sont gardées dans ce navigateur. Lie le dossier presentations (Chrome ou Edge) pour les avoir aussi en fichiers.";
@@ -1304,6 +1368,15 @@ function start(saved){
     var added=addExamples(have);await showHome();toast(added.length?added.length+" exemple(s) ajouté(s) à ta liste.":"Les exemples sont déjà dans ta liste.");
   };
   $("logo").onclick=function(){save2();showHome()};
+  /* modèles : une structure toute prête, à remplir */
+  var TPLS=[
+    {i:"🎓",n:"Exposé",d:"plan, parties, conclusion, sources",k:"fil",src:["# Titre de l'exposé","Ton nom · classe · date","---","## Plan","1. Première partie","2. Deuxième partie","3. Conclusion","---","§ Première partie","---","## L'idée principale","Une phrase pour poser le contexte.","- un fait","- un exemple","- une conséquence","---","= 60% un chiffre qui marque","d'où vient ce chiffre","---","§ Deuxième partie","---","Avant | Après","ce qui se passait | ce qui a changé","---","§ Conclusion","---","! Le message à *retenir*","---","## Sources","- auteur, titre, site, date","---","! Des *questions* ?"]},
+    {i:"📚",n:"Fiche de révision",d:"dates, définitions, à retenir",k:"pile",src:["# Chapitre à réviser","les points essentiels","---","## Les dates","~ 1789 : un événement","~ 1815 : un autre","~ 1848 : encore un","---","## Définitions","+ 📖 Mot 1 : sa définition","+ 📖 Mot 2 : sa définition","+ 📖 Mot 3 : sa définition","---","## Les étapes","1. Première étape","2. Deuxième étape","3. Troisième étape","---","! À *retenir* absolument"]},
+    {i:"🚀",n:"Projet",d:"problème, solution, plan, chiffres",k:"plongee",src:["# Nom du projet","en une phrase","---","! Le *problème*","Qui il touche et pourquoi c'est important.","---","## Notre solution","+ 💡 Idée : ce qu'on propose","+ 🛠️ Comment : ce qu'on fabrique","+ 🎯 Pour qui : le public visé","---","= 3x plus rapide","ce que la solution change","---","## Le plan","1. Préparer","2. Tester","3. Lancer","---","> Une citation qui donne envie.","-- Quelqu'un","---","! *Merci* !"]},
+    {i:"🗺️",n:"Voyage / pays",d:"carte, dates, chiffres, culture",k:"rouleau",src:["# Le pays","ce qu'il faut savoir","---","## En bref","+ 🏙️ Capitale : la ville","+ 👥 Habitants : le nombre","+ 🗣️ Langue : la langue","---","## Son histoire","~ an : événement","~ an : événement","~ an : événement","---","= 1er un record du pays","ce qu'il représente","---","## Sa culture","- la cuisine","- les fêtes","- les traditions","---","! *Merci* de votre attention"]}
+  ];
+  $("tpls").innerHTML=TPLS.map(function(t,i){return'<button data-t="'+i+'"><i>'+t.i+"</i><div><b>"+t.n+"</b><span>"+t.d+"</span></div></button>"}).join("");
+  $("tpls").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=TPLS[+b.dataset.t];var d=norm({src:t.src.join("\n"),seed:1+Math.floor(Math.random()*9999),kind:t.k,cam:t.k==="fil"?"vol":"vif"});putDoc(d);openDoc(d)});
   $("kinds").addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
     var d=norm({src:"# Nouvelle présentation\nton sous-titre",seed:1+Math.floor(Math.random()*9999),kind:b.dataset.kind});
