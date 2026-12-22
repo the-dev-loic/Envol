@@ -50,6 +50,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #list i{font-style:normal;color:var(--mut);flex:none;width:98px}
 #list span{overflow:hidden;text-overflow:ellipsis}
 #list li[aria-current=true]{background:var(--panel2);box-shadow:inset 3px 0 var(--acc)}
+@media (pointer:fine){#list li{cursor:grab;user-select:none}}
+#list.drag,#list.drag li{cursor:grabbing}
+#list li.lift{opacity:.4}
+#list li.dropb{box-shadow:inset 0 2px var(--acc)}
+#list li.dropa{box-shadow:inset 0 -2px var(--acc)}
 #ops{padding-top:10px}
 #form{flex:1;overflow:auto;padding:2px 16px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
 #form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
@@ -902,7 +907,27 @@ function start(saved){
     if(e.target.id==="fcolreset"){delete scenes[cur].color;sync();render();persist();drawForm();return}
     if(e.target.id==="fimgb"){imgFor="form";$("fimg").click()}
     if(e.target.id==="fanimall"){var a=$("fanim").value;scenes.forEach(function(s){if(s.t!=="code")s.anim=a});sync();render();persist();demo();toast(a?"Animation « "+ANIMS[a]+" » appliquée à toutes les scènes.":"Animations retirées de toutes les scènes.")}});
-  list.addEventListener("click",function(e){var li=e.target.closest("li");if(li)go(+li.dataset.i,stepsOf(+li.dataset.i))});
+  list.addEventListener("click",function(e){if(noClick){noClick=false;return}var li=e.target.closest("li");if(li)go(+li.dataset.i,stepsOf(+li.dataset.i))});
+  /* glisser une scène dans la liste avec la souris pour la déplacer */
+  var drag=null,noClick=false;
+  function dropMarks(t){[].forEach.call(list.children,function(li,i){li.classList.toggle("dropb",i===t);li.classList.toggle("dropa",t===list.children.length&&i===t-1)})}
+  list.addEventListener("pointerdown",function(e){if(e.pointerType==="touch"||e.button!==0)return;var li=e.target.closest("li");if(li)drag={from:+li.dataset.i,y:e.clientY,on:false,to:-1}});
+  addEventListener("pointermove",function(e){
+    if(!drag)return;
+    if(!drag.on){if(Math.abs(e.clientY-drag.y)<6)return;drag.on=true;list.classList.add("drag");if(list.children[drag.from])list.children[drag.from].classList.add("lift")}
+    e.preventDefault();
+    var r=list.getBoundingClientRect();if(e.clientY<r.top+20)list.scrollTop-=10;else if(e.clientY>r.bottom-20)list.scrollTop+=10;
+    var t=list.children.length;for(var i=0;i<list.children.length;i++){var b=list.children[i].getBoundingClientRect();if(e.clientY<b.top+b.height/2){t=i;break}}
+    drag.to=t;dropMarks(t);
+  });
+  addEventListener("pointerup",function(){
+    if(!drag)return;var d=drag;drag=null;
+    if(!d.on)return;
+    noClick=true;setTimeout(function(){noClick=false},0);
+    list.classList.remove("drag");dropMarks(-1);if(list.children[d.from])list.children[d.from].classList.remove("lift");
+    var j=d.to>d.from?d.to-1:d.to;
+    if(d.to>=0&&j!==d.from){var sc=scenes.splice(d.from,1)[0];scenes.splice(j,0,sc);rebuild(j)}
+  });
   function move(d){var j=cur+d;if(j<0||j>=scenes.length)return;var t=scenes[cur];scenes[cur]=scenes[j];scenes[j]=t;rebuild(j)}
   $("oup").onclick=function(){move(-1)};
   $("odn").onclick=function(){move(1)};
