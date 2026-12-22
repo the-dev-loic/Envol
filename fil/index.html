@@ -152,6 +152,7 @@ details dd{margin:0}
       <dt>{#e63946:mot}</dt><dd>mot dans la couleur choisie</dd>
       <dt>@points ensemble</dt><dd>tous les points apparaissent d'un coup</dd>
       <dt>@couleur #222222</dt><dd>couleur du texte de la scène</dd>
+      <dt>@num petit</dt><dd>numéro de cette scène : grand, petit ou masqué</dd>
     </dl>
   </details>
   <div class="adn">
@@ -247,8 +248,8 @@ details dd{margin:0}
 .k-rouleau .scene{background:none;box-shadow:none}
 .k-rouleau .num{display:none}
 .k-rouleau .seal{display:flex;position:absolute;right:-40px;bottom:-70px;width:120px;height:120px;align-items:center;justify-content:center;writing-mode:vertical-rl;font:68px/1 "Ma Shan Zheng",serif;color:var(--paper);background:var(--acc);border-radius:10px;box-shadow:inset 0 0 0 7px var(--acc),inset 0 0 0 10px var(--paper);transform:rotate(-4deg);opacity:.9}
-[data-num=petit] .k-rouleau .seal,.k-rouleau[data-num=petit] .seal{width:74px;height:74px;font-size:40px;bottom:-40px;right:-10px}
-.k-rouleau[data-num=aucun] .seal{display:none}
+.k-rouleau [data-num=petit] .seal{width:74px;height:74px;font-size:40px;bottom:-40px;right:-10px}
+.k-rouleau [data-num=aucun] .seal{display:none}
 .k-rouleau .nb{font-family:var(--fd),"Ma Shan Zheng",serif}
 .k-rouleau .choc{border-color:var(--acc)}
 .k-rouleau #ctl button{background:rgba(0,0,0,.25);color:#f1e7d2;border-color:rgba(241,231,210,.35)}
@@ -388,8 +389,8 @@ function toScene(L){
   }
   notes=ne.filter(function(l){return pre(l,"//")}).map(function(l){return l.slice(2).trim()});
   var anim=cut0(ne.filter(function(l){return pre(l,"@anim")})[0]||""),pos,pl=ne.filter(function(l){return pre(l,"@pos")})[0];pos=pl?pl.slice(4).trim().toLowerCase().replace(/[^a-z]/g,""):"";
-  var allp=ne.some(function(l){return pre(l,"@points")&&/ensemble/i.test(l)}),cl=(ne.filter(function(l){return pre(l,"@couleur")})[0]||"").slice(8).trim();
-  ne=ne.filter(function(l){return!pre(l,"//")&&!pre(l,"@anim")&&!pre(l,"@pos")&&!pre(l,"@points")&&!pre(l,"@couleur")});
+  var allp=ne.some(function(l){return pre(l,"@points")&&/ensemble/i.test(l)}),cl=(ne.filter(function(l){return pre(l,"@couleur")})[0]||"").slice(8).trim(),nm=(ne.filter(function(l){return pre(l,"@num")})[0]||"").slice(4).trim().toLowerCase();nm=/^(grand|petit)$/.test(nm)?nm:/^(masqu|aucun|cach)/.test(nm)?"aucun":"";
+  ne=ne.filter(function(l){return!pre(l,"//")&&!pre(l,"@anim")&&!pre(l,"@pos")&&!pre(l,"@points")&&!pre(l,"@couleur")&&!pre(l,"@num")});
   if(!ne.length)return null;
   f=ne[0];
   var rest=ne.slice(1),s,cut=function(l,n){return l.slice(n).trim()};
@@ -414,7 +415,7 @@ function toScene(L){
     if(pre(f,"##")){h=cut(f,2);body=rest}
     s={t:"texte",h:h,items:body.map(function(x){return pre(x,"-")?{step:true,x:cut(x,1)}:{x:x}})};
   }
-  s.notes=notes;s.anim=anim;if(pos)s.pos=pos;if(allp&&s.t==="texte")s.all="1";if(/^#[0-9a-fA-F]{6}$/.test(cl))s.color=cl.toLowerCase();return s;
+  s.notes=notes;s.anim=anim;if(pos)s.pos=pos;if(allp&&s.t==="texte")s.all="1";if(/^#[0-9a-fA-F]{6}$/.test(cl))s.color=cl.toLowerCase();if(nm)s.num=nm;return s;
 }
 function ser(s){
   var o=[],sub=s.sub||[];
@@ -431,6 +432,7 @@ function ser(s){
   if(s.pos&&s.pos!=="gauche")o.push("@pos "+s.pos);
   if(s.all&&s.t==="texte")o.push("@points ensemble");
   if(s.color)o.push("@couleur "+s.color);
+  if(s.num)o.push("@num "+(s.num==="aucun"?"masqué":s.num));
   (s.notes||[]).forEach(function(n){o.push("// "+n)});
   return o.join("\n");
 }
@@ -513,9 +515,9 @@ function render(){
   K=/^(plongee|pile|rouleau)$/.test(state.kind)?state.kind:"fil";
   var htmls=scenes.map(sceneHTML),key=state.seed+"/"+scenes.length+"/"+K;
   stage.style.setProperty("--cd",{lent:"1.2s",vol:".7s",coupe:"0s"}[state.cam]||".4s");
-  stage.dataset.num=state.num||"grand";
+  delete stage.dataset.num;
   if(key===lastKey&&box.children.length===scenes.length){
-    [].forEach.call(box.children,function(el,i){el.dataset.a=scenes[i].anim||"";if(scenes[i].color)el.style.setProperty("--ink",scenes[i].color);else el.style.removeProperty("--ink");if(htmls[i]!==cache[i]){var n=el.lastChild;n.innerHTML=htmls[i];if(el.classList.contains("off"))el._fit=0;else fitOne(n)}});
+    [].forEach.call(box.children,function(el,i){el.dataset.a=scenes[i].anim||"";el.dataset.num=scenes[i].num||state.num||"grand";if(scenes[i].color)el.style.setProperty("--ink",scenes[i].color);else el.style.removeProperty("--ink");if(htmls[i]!==cache[i]){var n=el.lastChild;n.innerHTML=htmls[i];if(el.classList.contains("off"))el._fit=0;else fitOne(n)}});
     cache=htmls;step=Math.min(step,stepsOf(cur));update();return;
   }
   lastKey=key;cache=htmls;
@@ -547,7 +549,7 @@ function render(){
   if(K==="rouleau")g=scrollArt();
   world.innerHTML=g;
   box.innerHTML=scenes.map(function(s,i){
-    return'<div class="scene off" data-i="'+i+'" data-a="'+(s.anim||"")+'"'+(s.color?' style="--ink:'+s.color+'"':"")+'><span class="num">'+(i<9?"0":"")+(i+1)+'</span><span class="seal">'+cn(i+1)+'</span><div class="inner">'+htmls[i]+"</div></div>";
+    return'<div class="scene off" data-i="'+i+'" data-a="'+(s.anim||"")+'" data-num="'+(s.num||state.num||"grand")+'"'+(s.color?' style="--ink:'+s.color+'"':"")+'><span class="num">'+(i<9?"0":"")+(i+1)+'</span><span class="seal">'+cn(i+1)+'</span><div class="inner">'+htmls[i]+"</div></div>";
   }).join("");
   cur=Math.min(cur,Math.max(scenes.length-1,0));step=Math.min(step,stepsOf(cur));last=cur;pv={c:cur,ov:ov};
   snap();
@@ -857,6 +859,7 @@ function start(saved){
     var h='<label>Forme de la scène<select id="ftype">'+Object.keys(TYPES).map(function(t){return'<option value="'+t+'"'+(t===s.t?" selected":"")+">"+TYPES[t]+"</option>"}).join("")+"</select></label>";
     if(s.t!=="code")h+='<div class="row"><label>Animation d\'entrée<select id="fanim">'+Object.keys(ANIMS).map(function(a){return'<option value="'+a+'"'+(a===(s.anim||"")?" selected":"")+">"+ANIMS[a]+"</option>"}).join("")+'</select></label><button id="fanimall">Appliquer partout</button></div>';
     if(s.t!=="code")h+='<div class="row"><label>Couleur du texte de la scène<input type="color" id="f-color" data-k="color" value="'+(s.color||rgbHex(getComputedStyle(stage).getPropertyValue("--ink")))+'"></label><button id="fcolreset"'+(s.color?"":" disabled")+'>Couleur du style</button></div>'
+      +'<label>Numéro de page de la scène<select id="f-num" data-k="num">'+[["","comme la présentation"],["grand","grand"],["petit","petit"],["aucun","masqué"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===(s.num||"")?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></label>"
       +'<div class="fmt" role="group" aria-label="Mise en forme du texte sélectionné"><span>Texte sélectionné :</span><button data-w="b"><b>Gras</b></button><button data-w="a">Accent</button><input type="color" id="fwcol" value="#e63946" aria-label="Couleur à appliquer"><button data-w="c">Colorer</button></div>';
     FIELDS[s.t].forEach(function(f){
       var v=esc(getF(s,f[0])),id="f-"+f[0];
@@ -889,7 +892,7 @@ function start(saved){
     if(e.target.id!=="ftype")return;
     var old=scenes[cur],n=toScene(TPL[e.target.value].split("\n")),main=old.h||old.q||"";
     if(main){if(n.t==="citation")n.q=main;else if(n.t!=="duel"&&n.t!=="table"&&n.t!=="code")n.h=main}
-    n.notes=old.notes||[];n.anim=old.anim||"";if(old.color)n.color=old.color;scenes[cur]=n;rebuild(cur);
+    n.notes=old.notes||[];n.anim=old.anim||"";if(old.color)n.color=old.color;if(old.num)n.num=old.num;scenes[cur]=n;rebuild(cur);
   });
   var lastF=null;
   form.addEventListener("focusin",function(e){if(/TEXTAREA|INPUT/.test(e.target.tagName)&&e.target.type!=="color"&&e.target.dataset.k)lastF=e.target});
