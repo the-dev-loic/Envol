@@ -290,9 +290,10 @@ body:not(.play):not(.solo) #stage:not(.ov) .scene.on [data-e]:hover{outline:3px 
 .li::before{content:"";flex:none;width:.42em;height:.42em;background:var(--acc);transform:translateY(-.12em) rotate(45deg)}
 blockquote{font-size:76px;line-height:1.12;font-style:italic}
 .by{color:var(--acc)}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:70px;text-align:left;width:1200px}
-.duel>div{border-top:8px solid var(--dim);padding-top:26px;display:flex;flex-direction:column;gap:20px}
-.duel>div+div{border-color:var(--acc)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;text-align:left;width:1200px;align-items:start}
+.duel>h2{border-top:8px solid var(--dim);padding-top:26px}
+.duel>h2+h2{border-color:var(--acc)}
+.duel>p{margin:0}
 .duel.t h2{font-size:44px}
 .scene pre{font:27px/1.5 var(--mono);margin:0;padding:34px 38px;border-left:8px solid var(--acc);background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:pre-wrap;text-align:left;min-width:700px}
 .scene img{max-width:1200px;max-height:520px;object-fit:contain;display:block}
@@ -494,8 +495,9 @@ function sceneHTML(s){
   }
   else if(s.t==="table")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+"<table>"+s.rows.map(function(r,i){
     return i?'<tr class="step" data-k="'+(i-1)+'">'+r.map(function(c,j){return"<td"+E("rows."+i+"."+j)+">"+fmt(c)+"</td>"}).join("")+"</tr>":"<tr>"+r.map(function(c,j){return"<th"+E("rows.0."+j)+">"+fmt(c)+"</th>"}).join("")+"</tr>"}).join("")+"</table>";
-  else if(s.t==="duel")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="duel'+(s.h?" t":"")+'">'+s.heads.map(function(hd,c){
-    return"<div><h2"+E("heads."+c)+">"+fmt(hd.trim())+"</h2>"+s.rows.map(function(r,i){return r[c]?'<p class="step" data-k="'+i+'"'+E("rows."+i+"."+c)+">"+fmt(r[c])+"</p>":""}).join("")+"</div>"}).join("")+"</div>";
+  else if(s.t==="duel")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="duel'+(s.h?" t":"")+'">'+s.heads.map(function(hd,c){return"<h2"+E("heads."+c)+">"+fmt(hd.trim())+"</h2>"}).join("")
+    /* une ligne du texte = une rangée de la grille : les deux idées d'une paire restent alignées */
+    +s.rows.map(function(r,i){return[0,1].map(function(c){return'<p class="step" data-k="'+i+'"'+(r[c]?E("rows."+i+"."+c)+">"+fmt(r[c]):">")+"</p>"}).join("")}).join("")+"</div>";
   else{
     var grp="";h=s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"";
     s.items.forEach(function(it,i){
