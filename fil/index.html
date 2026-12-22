@@ -1023,8 +1023,28 @@ function start(saved){
   async function dirOK(ask){if(!dir)return false;try{var o={mode:"readwrite"};if(await dir.queryPermission(o)==="granted")return true;return ask?(await dir.requestPermission(o))==="granted":false}catch(e){return false}}
   async function dirSave(d){
     if(!(await dirOK()))return;
-    try{var name=fname(d);if(d.file&&d.file!==name)try{await dir.removeEntry(d.file)}catch(e){}
+    try{var name=fname(d);if(d.file&&d.file!==name){try{await dir.removeEntry(d.file)}catch(e){}try{await dir.removeEntry(pdir(d.file),{recursive:true})}catch(e){}}
       d.file=name;var fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(JSON.stringify(d));await w.close()}catch(e){}
+    await photosSave(d);
+  }
+  /* les photos d'une présentation sont aussi rangées en vrais fichiers, dans un dossier « …-photos » à côté du .fil.json */
+  var photoDone={};
+  function pdir(file){return file.replace(/\.fil\.json$/,"")+"-photos"}
+  async function photosSave(d){
+    var names=Object.keys(d.imgs||{}).filter(function(n){return typeof d.imgs[n]==="string"&&/^data:image\//.test(d.imgs[n])});
+    if(!names.length||!d.file)return;
+    try{
+      var pd=await dir.getDirectoryHandle(pdir(d.file),{create:true}),keep={};
+      for(var i=0;i<names.length;i++){
+        var u=d.imgs[names[i]],m=u.match(/^data:image\/([a-z+]+);base64,/);if(!m)continue;
+        var ext=m[1]==="jpeg"?"jpg":m[1]==="svg+xml"?"svg":m[1],fn=(slugify(names[i])||"image")+"."+ext,key=d.file+"/"+fn;keep[fn]=1;
+        if(photoDone[key]===u.length+":"+u.slice(-24))continue;
+        var bin=atob(u.slice(m[0].length)),buf=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)buf[j]=bin.charCodeAt(j);
+        var w=await(await pd.getFileHandle(fn,{create:true})).createWritable();await w.write(new Blob([buf],{type:"image/"+m[1]}));await w.close();
+        photoDone[key]=u.length+":"+u.slice(-24);
+      }
+      for await(var e of pd.values())if(e.kind==="file"&&!keep[e.name]){try{await pd.removeEntry(e.name)}catch(x){}delete photoDone[d.file+"/"+e.name]}
+    }catch(e){}
   }
   async function dirSync(){
     var n=0;
