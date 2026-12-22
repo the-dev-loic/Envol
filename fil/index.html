@@ -140,7 +140,7 @@ details dd{margin:0}
       <dt>## texte</dt><dd>en-tête d'une scène de texte</dd>
       <dt>- texte</dt><dd>point révélé un par un</dd>
       <dt>&gt; texte</dt><dd>citation, auteur avec <code>-- nom</code></dd>
-      <dt>A | B</dt><dd>duel en deux colonnes, une ligne par paire</dd>
+      <dt>A | B</dt><dd>duel en deux colonnes, une ligne par paire (un ## titre au-dessus est permis)</dd>
       <dt>A | B | C</dt><dd>tableau, première ligne en en-tête</dd>
       <dt>@img nom</dt><dd>image, avec <code>## titre</code>, <code>- points</code> et légende</dd>
       <dt>@anim zoom</dt><dd>animation d'entrée : fondu, monte, glisse, zoom, rebond, tourne, flou</dd>
@@ -293,6 +293,7 @@ blockquote{font-size:76px;line-height:1.12;font-style:italic}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:70px;text-align:left;width:1200px}
 .duel>div{border-top:8px solid var(--dim);padding-top:26px;display:flex;flex-direction:column;gap:20px}
 .duel>div+div{border-color:var(--acc)}
+.duel.t h2{font-size:44px}
 .scene pre{font:27px/1.5 var(--mono);margin:0;padding:34px 38px;border-left:8px solid var(--acc);background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:pre-wrap;text-align:left;min-width:700px}
 .scene img{max-width:1200px;max-height:520px;object-fit:contain;display:block}
 .pic{display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center;width:1200px;text-align:left}
@@ -406,6 +407,10 @@ function toScene(L){
     s={t:"image",name:cut(f,4),h:cut(ih,2),items:rest.filter(function(l){return pre(l,"-")}).map(function(l){return cut(l,1)}),
       cap:rest.filter(function(l){return!pre(l,"-")&&!pre(l,"##")}).join(" ")};
   }
+  else if(pre(f,"##")&&rest.length&&rest.every(function(l){return l.indexOf("|")>=0})){
+    var trows=rest.map(function(l){return l.split("|").map(function(x){return x.trim()})});
+    s=trows[0].length>2?{t:"table",rows:trows}:{t:"duel",heads:trows[0],rows:trows.slice(1)};s.h=cut(f,2);
+  }
   else if(!pre(f,"##")&&!pre(f,"-")&&f.indexOf("|")>=0){
     var rows=ne.filter(function(l){return l.indexOf("|")>=0}).map(function(l){return l.split("|").map(function(x){return x.trim()})});
     s=rows[0].length>2?{t:"table",rows:rows}:{t:"duel",heads:rows[0],rows:rows.slice(1)};
@@ -425,8 +430,8 @@ function ser(s){
   else if(s.t==="chiffre")o=["= "+(s.n||"0")+" "+s.h].concat(sub);
   else if(s.t==="citation"){o=["> "+s.q];if(s.by)o.push("-- "+s.by)}
   else if(s.t==="image"){o=["@img "+s.name];if(s.h)o.push("## "+s.h);if(s.cap)o.push(s.cap);s.items.forEach(function(x){o.push("- "+x)})}
-  else if(s.t==="duel"){o=[(s.heads[0]||"")+" | "+(s.heads[1]||"")];s.rows.forEach(function(r){o.push((r[0]||"")+" | "+(r[1]||""))})}
-  else if(s.t==="table")o=s.rows.map(function(r){return r.join(" | ")});
+  else if(s.t==="duel"){o=[(s.heads[0]||"")+" | "+(s.heads[1]||"")];s.rows.forEach(function(r){o.push((r[0]||"")+" | "+(r[1]||""))});if(s.h)o.unshift("## "+s.h)}
+  else if(s.t==="table"){o=s.rows.map(function(r){return r.join(" | ")});if(s.h)o.unshift("## "+s.h)}
   else{o=["## "+s.h];s.items.forEach(function(it){o.push((it.step?"- ":"")+it.x)})}
   if(s.anim)o.push("@anim "+s.anim);
   if(s.pos&&s.pos!=="gauche")o.push("@pos "+s.pos);
@@ -487,9 +492,9 @@ function sceneHTML(s){
     if(s.h||s.items.length||s.pos==="fond")h='<div class="pic p-'+(/^(droite|haut|bas|fond)$/.test(s.pos)?s.pos:"gauche")+'"><div>'+h+cp+"</div><div>"+(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+(s.items.length?'<div class="pts">'+s.items.map(function(x,i){return'<p class="step li" data-k="'+i+'"><span'+E("items."+i)+">"+fmt(x)+"</span></p>"}).join("")+"</div>":"")+"</div></div>";
     else h+=cp;
   }
-  else if(s.t==="table")h="<table>"+s.rows.map(function(r,i){
+  else if(s.t==="table")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+"<table>"+s.rows.map(function(r,i){
     return i?'<tr class="step" data-k="'+(i-1)+'">'+r.map(function(c,j){return"<td"+E("rows."+i+"."+j)+">"+fmt(c)+"</td>"}).join("")+"</tr>":"<tr>"+r.map(function(c,j){return"<th"+E("rows.0."+j)+">"+fmt(c)+"</th>"}).join("")+"</tr>"}).join("")+"</table>";
-  else if(s.t==="duel")h='<div class="duel">'+s.heads.map(function(hd,c){
+  else if(s.t==="duel")h=(s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"")+'<div class="duel'+(s.h?" t":"")+'">'+s.heads.map(function(hd,c){
     return"<div><h2"+E("heads."+c)+">"+fmt(hd.trim())+"</h2>"+s.rows.map(function(r,i){return r[c]?'<p class="step" data-k="'+i+'"'+E("rows."+i+"."+c)+">"+fmt(r[c])+"</p>":""}).join("")+"</div>"}).join("")+"</div>";
   else{
     var grp="";h=s.h?"<h2"+E("h")+">"+fmt(s.h)+"</h2>":"";
@@ -805,8 +810,8 @@ var FIELDS={
   chiffre:[["n","Le chiffre (42%, 3x, 11 000...)"],["h","Ce qu'il mesure"],["sub","Détail","t"]],
   texte:[["h","Titre"],["intro","Texte","t"],["pts","Points, un par ligne","t"],["all","Apparition des points","sel"]],
   citation:[["q","Citation","t"],["by","Auteur"]],
-  duel:[["a","Titre de gauche"],["b","Titre de droite"],["la","À gauche, une idée par ligne","t"],["lb","À droite, une idée par ligne","t"]],
-  table:[["rows","Une rangée par ligne, colonnes séparées par | (la première ligne sert d'en-tête)","m"]],
+  duel:[["h","Titre de la scène (facultatif)"],["a","Titre de gauche"],["b","Titre de droite"],["la","À gauche, une idée par ligne","t"],["lb","À droite, une idée par ligne","t"]],
+  table:[["h","Titre de la scène (facultatif)"],["rows","Une rangée par ligne, colonnes séparées par | (la première ligne sert d'en-tête)","m"]],
   code:[["code","Code","m"],["cap","Légende"]],
   image:[["name","Image","img"],["pos","Place de l'image","pos"],["h","Titre à côté"],["cap","Légende sous l'image"],["pts","Points à côté, un par ligne","t"]]
 };
@@ -900,7 +905,7 @@ function start(saved){
     if(e.target.id==="fanim"){scenes[cur].anim=e.target.value;sync();render();persist();demo();return}
     if(e.target.id!=="ftype")return;
     var old=scenes[cur],n=toScene(TPL[e.target.value].split("\n")),main=old.h||old.q||"";
-    if(main){if(n.t==="citation")n.q=main;else if(n.t!=="duel"&&n.t!=="table"&&n.t!=="code")n.h=main}
+    if(main){if(n.t==="citation")n.q=main;else if(n.t!=="code")n.h=main}
     n.notes=old.notes||[];n.anim=old.anim||"";if(old.color)n.color=old.color;if(old.num)n.num=old.num;scenes[cur]=n;rebuild(cur);
   });
   var lastF=null;
